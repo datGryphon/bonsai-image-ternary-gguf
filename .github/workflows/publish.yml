@@ -1,0 +1,38 @@
+name: Publish GGUF
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          pipx install uv==0.13.13
+          pipx install huggingface_hub
+
+      - name: Build and validate
+        run: bash build.sh
+
+      - name: Prepare model card and upstream license
+        run: |
+          source sources.lock
+          url="https://huggingface.co/$model_repo/resolve/$model_revision"
+          cp MODEL_CARD.md output/README.md
+          cp sources.lock output/
+          curl -fL "$url/LICENSE" -o output/LICENSE
+          curl -fL "$url/NOTICE.md" -o output/NOTICE.md
+
+      - name: Publish model
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_WRITE }}
+          HF_MODEL_REPO: ${{ vars.HF_MODEL_REPO }}
+        run: hf upload "$HF_MODEL_REPO" output . --repo-type model
