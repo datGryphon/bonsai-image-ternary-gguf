@@ -1,0 +1,4 @@
+model_repo=prism-ml/bonsai-image-ternary-4B-mlx-2bit
+model_revision=18f7eb96fe0af7039fbf1524e9703004534c08e7
+llama_cpp_revision=59b716523f1ba73be12a9f0f51eb4c072b7fa523
+stable_diffusion_cpp_revision=5fdf590e4aa44598bdaeec3fbfa956aaed98b609

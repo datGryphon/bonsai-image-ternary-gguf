@@ -1,0 +1,11 @@
+[project]
+name = "bonsai-image-ternary-gguf"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "gguf @ git+https://github.com/ggml-org/llama.cpp.git@59b716523f1ba73be12a9f0f51eb4c072b7fa523#subdirectory=gguf-py",
+]
+
+[tool.uv]
+package = false
