@@ -30,6 +30,7 @@ in
     uv
   ];
 
+  NIX_ENFORCE_PURITY = "0";
   UV_PYTHON_DOWNLOADS = "never";
   UV_PYTHON_PREFERENCE = "only-system";
   LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.stdenv.cc.cc.lib ];
