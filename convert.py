@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Repack the PrismML MLX checkpoint into native Q2_0 GGUF."""
+"""Repack the PrismML MLX checkpoint into native Q2_0 GGUF.
+
+Tensor mapping adapted from Aatricks/llmedge, Apache-2.0.
+Modified to pack MLX ternary weights directly and correct final AdaLN ordering.
+See LICENSE and README.md for attribution.
+"""
 
 import json
 import struct
