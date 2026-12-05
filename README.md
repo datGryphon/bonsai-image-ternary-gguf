@@ -53,12 +53,23 @@ From the repository root:
 ```sh
 nix-shell
 ./stage-models.sh
-./generate.sh 512 "A small sailing boat in a Portuguese harbor at sunset"
+sd-cli --list-devices
+./generate.sh 512 "A small sailing boat in a Portuguese harbor at sunset" vulkan0
 ```
 
-The shell builds the pinned sd.cpp revision against upstream GGML using native CPU optimizations. The local Ninja build is reused on subsequent shell entries. The staging script downloads only missing files, using the published transformer and the encoder and decoder used in the original tests.
+The shell builds the pinned sd.cpp revision against upstream GGML with CPU and Vulkan support, using native CPU optimizations. Vulkan uses the host's installed graphics driver. The local Ninja build is reused on subsequent shell entries. The staging script downloads only missing files, using the published transformer and the encoder and decoder used in the original tests.
 
-Images are saved in `results/` with timestamped filenames. The default inference configuration is four CPU threads and four Euler steps.
+The optional third argument is passed directly to sd.cpp as its backend assignment. Use device names reported by `sd-cli --list-devices`.
+
+```sh
+./generate.sh 256 "A red fox in a snowy forest" cpu
+./generate.sh 256 "A red fox in a snowy forest" vulkan0
+./generate.sh 256 "A red fox in a snowy forest" te=cpu,diffusion=vulkan0,vae=cpu
+```
+
+Images and logs are saved in `results/` with timestamped filenames. The defaults are four CPU threads, four Euler steps and seed 42. Override them with `BONSAI_THREADS`, `BONSAI_STEPS` or `BONSAI_SEED` when needed.
+
+Vulkan support has not yet been benchmarked. CUDA and Android/Termux builds are outside the scope of this shell.
 
 To reproduce the transformer locally instead of downloading it, run `bash build.sh` inside the shell, then:
 

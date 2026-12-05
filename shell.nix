@@ -19,6 +19,11 @@ in
     ninja
     pkg-config
     llvmPackages.openmp
+    vulkan-headers
+    vulkan-loader
+    vulkan-tools
+    shaderc
+    spirv-headers
     git
     curl
     python312
@@ -38,6 +43,7 @@ in
       -DSD_WEBM=OFF \
       -DSD_SERVER_BUILD_FRONTEND=OFF \
       -DSD_OPENSSL=OFF \
+      -DSD_VULKAN=ON \
       -DGGML_NATIVE=ON \
       -DGGML_OPENMP=ON || exit 1
 
