@@ -46,6 +46,28 @@ An existing source directory can be symlinked into the repository to avoid downl
 
 See [MODEL_CARD.md](MODEL_CARD.md) for the tested inference command and CPU benchmark results. The GGUF contains the diffusion transformer only; a compatible text encoder and decoder are required.
 
+### Local inference on NixOS
+
+From the repository root:
+
+```sh
+nix-shell
+./stage-models.sh
+./generate.sh 512 "A small sailing boat in a Portuguese harbor at sunset"
+```
+
+The shell builds the pinned sd.cpp revision against upstream GGML using native CPU optimizations. The local Ninja build is reused on subsequent shell entries. The staging script downloads only missing files, using the published transformer and the encoder and decoder used in the original tests.
+
+Images are saved in `results/` with timestamped filenames. The default inference configuration is four CPU threads and four Euler steps.
+
+To reproduce the transformer locally instead of downloading it, run `bash build.sh` inside the shell, then:
+
+```sh
+mkdir -p models
+ln -s ../output/bonsai-image-ternary-4B-Q2_0-v2.gguf models/
+./stage-models.sh
+```
+
 ## Publication
 
 Create a model repository on Hugging Face and configure these GitHub Actions settings:
